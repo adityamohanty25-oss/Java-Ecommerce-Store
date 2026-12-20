@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="site-header">
+  <a class="brand" th:href="@{/}"><span class="brand-mark">S</span> ShopSphere</a>
+  <form class="search" th:action="@{/}" method="get"><input name="q" placeholder="Search products..." th:value="${q}"><button aria-label="Search">⌕</button></form>
+  <nav><a th:href="@{/}">Shop</a><a th:href="@{/admin/products}">Manage</a><a class="cart-link" th:href="@{/cart}">Bag <span th:text="${cartCount}">0</span></a></nav>
+</header>
+<div th:fragment="flash" class="flash-wrap">
+  <div class="notice success" th:if="${message}" th:text="${message}"></div>
+  <div class="notice error" th:if="${error}" th:text="${error}"></div>
+</div>
+<footer th:fragment="footer" class="footer"><div><a class="brand footer-brand" th:href="@{/}">ShopSphere</a><p>Thoughtful tech. Everyday essentials.</p></div><div class="footer-right">© 2026 ShopSphere · Demo store</div></footer>
+</body></html>
